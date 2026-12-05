@@ -12,6 +12,7 @@ import { loadPanorama } from './panorama.js';
 import { createPeakLabels } from './peaks.js';
 import { consume, flush, down } from './input.js';
 import { createMenu } from './menu.js';
+import { createTouch } from './touch.js';
 import { createAudio } from './audio.js';
 import { loadAssets } from './assets.js';
 import { createProps } from './props.js';
@@ -22,6 +23,7 @@ import { createWeatherFx } from './weatherfx.js';
 import { get } from './config.js';
 
 const menu = createMenu();
+const touch = createTouch();
 let failed = false;
 
 function fail(msg) {
@@ -161,6 +163,7 @@ async function start() {
     const raw = clock.getDelta();
     const dt = Math.min(raw, 0.05);
     if (failed) return renderer.setAnimationLoop(null);
+    touch.show(!menu.open && !biz?.active && cam.mode !== 'fly');
     if (menu.open) {
       flush();
       audio.update(player.state, {}, true);
