@@ -24,7 +24,7 @@ export function createMenu() {
   root.innerHTML =
     '<div class="card">' +
     '<h1>Heiligenblut Ski</h1><p class="sub">am Großglockner · 1.301 – 2.902 m</p>' +
-    (mobile ? '<p class="warn">Hinweis: Gesteuert wird per Tastatur. Auf Smartphone oder Tablet ist das Spiel nur ansehbar – am besten am Rechner spielen.</p>' : '') +
+    (mobile ? '<p class="warn">Freies Fahren steuerst du am Handy mit den Pfeilen am Bildschirm: ◀ ▶ lenken, ▲ schneller, ▼ bremsen, ⤒ springen, oben ☰ Menü, 🎥 Kamera, 🚡 Lift, 🏂 Ski/Board, ↺ zurücksetzen. Der Manager ist für Maus und Tastatur gedacht.</p>' : '') +
     '<p class="status"></p>' +
     '<div class="sec"><h2>Spielmodus</h2><div class="row modes">' +
     '<button data-game="manager">📈 Manager</button><button data-game="free">⛷ Freies Fahren</button></div></div>' +

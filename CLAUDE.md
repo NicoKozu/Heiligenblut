@@ -1,6 +1,6 @@
 # Heiligenblut Ski – Projektregeln
 
-3D-Ski-/Snowboard-Spiel im Skigebiet Heiligenblut am Großglockner (Kärnten), im Browser. **Nur Desktop** (Maus + Tastatur, keine Touch-Anpassungen), **reines Einzelspieler-Spiel offline** (keine Ranglisten/Online/Multiplayer). Modi: Freies Fahren und Manager (Betreiber-Simulation).
+3D-Ski-/Snowboard-Spiel im Skigebiet Heiligenblut am Großglockner (Kärnten), im Browser. **Desktop** (Maus + Tastatur); Freies Fahren zusätzlich per Touch-Pfeilen am Handy, **reines Einzelspieler-Spiel offline** (keine Ranglisten/Online/Multiplayer). Modi: Freies Fahren und Manager (Betreiber-Simulation).
 
 ## Technik
 - Kein Node/Vite/Build. Reine ES-Module in `src/`, Three.js 0.170.0 per importmap (jsdelivr) in `index.html`. GitHub Pages (Branch `main`, Root, `.nojekyll`).
@@ -67,6 +67,7 @@
 - Endloser Hütten-Ausbau (Zusatz): alle Hütten (auch eigene) unbegrenzt ausbaubar, Ids `hut:<id>` (Stufe 1) / `hut:<id>:<k>`, +`D.side.hutStep` 120 Plätze (eigene: halbe Größe, mind. 30), Preis `D.side.hutUp` 60k × 1,35^(k−1) (eigene anteilig); `data.js` `addHutUp/hutNext`, wächst in `growCabs`; Objektkarte Hütte bietet nächste Stufe, Bau-Tab nur nächste Stufe.
 - Schneehöhe bremst Abnutzung (Zusatz): `snow.js` `wear` × `wearSnow[0]` 50 / max(`wearSnow[1]` 25, Schneehöhe) – linear, 50 cm = bisheriges Tempo, 100 cm halb, 200 cm ein Viertel, unter 50 cm schneller (max. ×2).
 - Reparaturtrupps (Zusatz): `build.js` `crew(G, ±1)` (Kauf wie Pistengerät, `D.crew` 40k, Lohn 600 €/Tag, AfA 8 J.), `G.crew`; ab 1 Trupp startet `assets.js` `breakLift` sofort `repair` (normal), Reparaturzeit ÷ `G.crew`; Bau-Tab Abschnitt Reparaturtrupps.
+- Handy-Steuerung (Zusatz, Nutzerwunsch): `src/touch.js` `createTouch()` → `show(on)`, nur bei Touch-Geräten im Freien Fahren (nicht Manager/Flug); Knöpfe ◀ ▶ ▲ ▼ ⤒ + ☰ 🎥 🚡 🏂 ↺ setzen Tasten über `input.js` `press/release`; `body.touch` verschiebt Minikarte nach links oben, Infotafel unter die Knopfzeile.
 - Simtest-Strategien: Aufruf `node tools/simtest.mjs [--strat a,b] [--seasons 3] [--seeds 1,2,3,4,5] [--days N] [--daily] [--check] [--json datei]`.
 
 ## Struktur

@@ -13,3 +13,5 @@ addEventListener('blur', () => keys.clear());
 export const down = (...codes) => codes.some(c => keys.has(c));
 export const consume = code => pressed.delete(code);
 export const flush = () => pressed.clear();
+export const press = code => { pressed.add(code); keys.add(code); };
+export const release = code => keys.delete(code);
